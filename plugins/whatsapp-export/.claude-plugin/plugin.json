@@ -1,0 +1,10 @@
+{
+  "name": "whatsapp-export",
+  "version": "0.1.0",
+  "description": "Read a WhatsApp chat export (.zip or .txt): summaries and answers cited by date, timelines of what was agreed, and the photos and voice messages sorted into folders.",
+  "author": { "name": "Sam Rodrigues" },
+  "homepage": "https://github.com/samrodrigues/whatsapp-export-skills",
+  "repository": "https://github.com/samrodrigues/whatsapp-export-skills",
+  "license": "MIT",
+  "keywords": ["whatsapp", "whatsapp-export", "chat-export", "timeline"]
+}

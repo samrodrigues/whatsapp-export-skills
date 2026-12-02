@@ -1,0 +1,16 @@
+# On a v* tag, zips the skill folder and attaches it to a GitHub release, ready to upload to Claude.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd plugins/whatsapp-export/skills && zip -r "$GITHUB_WORKSPACE/whatsapp-export.zip" whatsapp-export
+      - run: gh release create "$GITHUB_REF_NAME" whatsapp-export.zip --title "$GITHUB_REF_NAME" --notes "Upload whatsapp-export.zip under Skills in Claude's settings."
+        env:
+          GH_TOKEN: ${{ github.token }}

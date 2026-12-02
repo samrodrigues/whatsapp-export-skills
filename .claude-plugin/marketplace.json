@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "whatsapp-export-skills",
+  "description": "Skills for reading WhatsApp chat exports with Claude",
+  "owner": { "name": "Sam Rodrigues" },
+  "plugins": [
+    {
+      "name": "whatsapp-export",
+      "description": "Read a WhatsApp chat export (.zip or .txt): summaries and answers cited by date, timelines of what was agreed, and the photos and voice messages sorted into folders.",
+      "source": "./plugins/whatsapp-export",
+      "category": "productivity",
+      "homepage": "https://github.com/samrodrigues/whatsapp-export-skills"
+    }
+  ]
+}
