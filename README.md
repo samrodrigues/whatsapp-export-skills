@@ -5,7 +5,7 @@
 A [Claude skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) for **reading WhatsApp chat exports**. Give Claude the `.zip` you get from **Export chat** and ask about the conversation: it converts the export, checks the date format, and answers with **every statement cited by date, time and sender**.
 
 - **Answers and summaries**, each claim pinned to the message it rests on.
-- **Timelines** of what was proposed, agreed, paid or promised, with the chat's own words quoted, and the open points listed: questions never answered, promises with no follow-up.
+- **Timelines** of what was proposed, agreed, paid or promised, each event with the chat's own words quoted.
 - **Photos, voice messages and documents** pulled out of the export, sorted into folders by kind, sender or month, with an index.
 - **iPhone and Android exports** from phones set to Latin-script languages (English, Portuguese, Spanish, German, French, Italian and others), including archives re-zipped by Windows.
 
@@ -18,11 +18,6 @@ Claude:  | When             | Who   | What                                    | 
          | 2024-04-02 18:40 | Bruno | Accepts and books the van               | "Saturday works, booking it"                        |
          | 2024-04-15 09:12 | Bruno | Van booked for R$ 450, asks for half    | "Van booked, R$ 450, I'll pay and you send me half" |
          | 2024-04-15 09:30 | Ana   | Promises her half by Friday             | "ok, I'll send it by Friday"                        |
-
-         Open points
-         - Ana's half (R$ 225): promised by Friday 19 April; on 22 April Bruno asked
-           whether she had sent it (20:05) and the chat ends with no reply.
-         - Voice message from Ana at 2024-04-02 18:32: not transcribed, content unknown.
 ```
 
 That output is from a real run of the skill on a synthetic chat.
