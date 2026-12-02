@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "whatsapp-chat-reader",
+  "version": "0.1.0",
+  "description": "Read a WhatsApp chat export the user uploads (.zip or .txt, iPhone or Android, any phone language) and answer questions about it with every statement cited by date, time and sender. Builds timelines of what was proposed, agreed, paid or promised, with the chat's own words quoted, and lists the photos and voice messages in the export.",
+  "author": { "name": "Sam Rodrigues", "url": "https://github.com/samrodrigues" },
+  "homepage": "https://github.com/samrodrigues/whatsapp-export-skills",
+  "repository": "https://github.com/samrodrigues/whatsapp-export-skills",
+  "license": "MIT",
+  "keywords": ["whatsapp", "chat export", "timeline", "citations", "voice messages"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "WhatsApp Chat Reader",
+        "shortDescription": "Cited answers from your chats",
+        "longDescription": "Upload the .zip you get from WhatsApp's Export chat (or the .txt inside it) and ask about the conversation.\n\n- Answers and summaries with every statement pinned to the message it rests on: date, time and sender.\n- Timelines of what was proposed, agreed, paid or promised, quoting the chat's own words, followed by the open points: questions never answered and promises with no follow-up.\n- The photos, voice messages and documents in the export, listed or extracted, with the ones the chat mentions but the export lacks.\n\nWorks with iPhone and Android exports in any phone language. The date format is checked from the chat itself, and you are asked when it cannot be told. Voice messages are listed, never guessed at.\n\nThe file is read in your ChatGPT session by a bundled Python script; nothing is sent anywhere else.",
+        "developerName": "Sam Rodrigues",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://github.com/samrodrigues/whatsapp-export-skills",
+        "supportURL": "https://github.com/samrodrigues/whatsapp-export-skills/issues",
+        "privacyPolicyURL": "https://github.com/samrodrigues/whatsapp-export-skills/blob/master/PRIVACY.md",
+        "defaultPrompt": [
+          "Make a timeline of what we agreed, with quotes",
+          "Summarise this chat month by month",
+          "When did we talk about the payment, and what was said?"
+        ],
+        "brandColor": "#2E8B6A",
+        "brandColorDark": "#2E8B6A",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
+      }
+    }
+  }
+}

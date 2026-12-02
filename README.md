@@ -42,6 +42,10 @@ Or copy `plugins/whatsapp-export/skills/whatsapp-export` into `~/.claude/skills/
 
 Download `whatsapp-export.zip` from the [latest release](https://github.com/samrodrigues/whatsapp-export-skills/releases/latest) and upload it under **Skills** in Claude's settings. Skills need code execution turned on.
 
+### ChatGPT
+
+The same skill is packaged as a ChatGPT plugin in [`chatgpt/`](chatgpt), with a Python parser in place of `npx`, since ChatGPT's sandbox has no network. `scripts/build-chatgpt.sh` builds the ZIP, and each release attaches it as `whatsapp-chat-reader.zip`.
+
 ### Other agents that read `SKILL.md`
 
 The skill is the folder [`plugins/whatsapp-export/skills/whatsapp-export`](plugins/whatsapp-export/skills/whatsapp-export): a `SKILL.md` plus three files it reads when needed. Copy it wherever your agent loads skills from.
@@ -74,6 +78,10 @@ The reader runs on your machine (or in Claude's code sandbox) and makes no netwo
 
 - [`whatsapp-export-reader`](https://github.com/samrodrigues/whatsapp-export-reader): the parser, as a CLI and Node.js library.
 - [`whatsapp-export-mcp`](https://github.com/samrodrigues/whatsapp-export-mcp): an MCP server, so Claude Desktop, Cursor and other clients can search and read an export through tools.
+
+## Privacy policy
+
+[PRIVACY.md](PRIVACY.md): nothing is collected; the chat is read inside your assistant's session.
 
 ## License
 

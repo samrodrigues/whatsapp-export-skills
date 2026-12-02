@@ -11,6 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cd plugins/whatsapp-export/skills && zip -r "$GITHUB_WORKSPACE/whatsapp-export.zip" whatsapp-export
-      - run: gh release create "$GITHUB_REF_NAME" whatsapp-export.zip --title "$GITHUB_REF_NAME" --notes "Upload whatsapp-export.zip under Skills in Claude's settings."
+      - run: scripts/build-chatgpt.sh "$GITHUB_WORKSPACE/whatsapp-chat-reader.zip"
+      - run: gh release create "$GITHUB_REF_NAME" whatsapp-export.zip whatsapp-chat-reader.zip --title "$GITHUB_REF_NAME" --notes "whatsapp-export.zip: upload under Skills in Claude's settings. whatsapp-chat-reader.zip: the ChatGPT plugin."
         env:
           GH_TOKEN: ${{ github.token }}
