@@ -1,4 +1,4 @@
-# On a v* tag, zips the skill folder and attaches it to a GitHub release, ready to upload to Claude.
+# On a v* tag, attaches the Claude skill ZIP and the ChatGPT plugin ZIP to a GitHub release.
 name: release
 on:
   push:
@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: cd plugins/whatsapp-export/skills && zip -r "$GITHUB_WORKSPACE/whatsapp-export.zip" whatsapp-export
       - run: scripts/build-chatgpt.sh "$GITHUB_WORKSPACE/whatsapp-chat-reader.zip"
-      - run: gh release create "$GITHUB_REF_NAME" whatsapp-export.zip whatsapp-chat-reader.zip --title "$GITHUB_REF_NAME" --notes "whatsapp-export.zip: upload under Skills in Claude's settings. whatsapp-chat-reader.zip: the ChatGPT plugin."
+      - run: gh release create "$GITHUB_REF_NAME" whatsapp-export.zip whatsapp-chat-reader.zip --title "$GITHUB_REF_NAME" --notes "$NOTES"
         env:
           GH_TOKEN: ${{ github.token }}
+          NOTES: "whatsapp-export.zip is the Claude skill (upload it under Skills in Claude's settings); whatsapp-chat-reader.zip is the ChatGPT plugin."
