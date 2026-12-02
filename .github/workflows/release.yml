@@ -9,7 +9,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: cd plugins/whatsapp-export/skills && zip -r "$GITHUB_WORKSPACE/whatsapp-export.zip" whatsapp-export
       - run: scripts/build-chatgpt.sh "$GITHUB_WORKSPACE/whatsapp-chat-reader.zip"
       - run: gh release create "$GITHUB_REF_NAME" whatsapp-export.zip whatsapp-chat-reader.zip --title "$GITHUB_REF_NAME" --notes "$NOTES"
