@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "zap2doc-export-help": {
+      "type": "streamable-http",
+      "url": "https://zap2doc.com/mcp"
+    }
+  }
+}

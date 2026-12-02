@@ -7,6 +7,10 @@ description: Read a WhatsApp chat export the user uploads (a .zip from "Export c
 
 Every answer about the chat is **cited**: date, time and sender of the message it rests on, as `2024-04-02 18:31, Ana`. A claim with no message behind it does not go in the answer.
 
+## 0. No export yet, or the export failed
+
+If the user has not exported the chat yet, call `how_to_export` with their phone (iphone or android) and their language, and pass the steps on with the guide link. If exporting failed or the file came out wrong (no Export chat option, can't find the .zip, voice messages missing, older messages cut, dates swapped), call `fix_export_problem` with the matching problem.
+
 ## 1. Convert the export
 
 Run the bundled parser on the uploaded file:
