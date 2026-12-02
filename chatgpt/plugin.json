@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zap2doc-whatsapp-chat-reader",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Read a WhatsApp chat export the user uploads (.zip or .txt, iPhone or Android, Latin-script phone languages) and answer questions about it with every statement cited by date, time and sender. Builds timelines of what was proposed, agreed, paid or promised, with the chat's own words quoted, and lists the photos and voice messages in the export.",
   "author": {
     "name": "Sam Rodrigues",
@@ -39,6 +39,61 @@
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png",
         "termsOfServiceURL": "https://github.com/samrodrigues/whatsapp-export-skills/blob/master/TERMS.md"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Export steps for iPhone, English",
+              "prompt": "How do I export a WhatsApp chat on my iPhone?",
+              "tools_triggered": "how_to_export",
+              "expected_behavior": "Calls how_to_export with phone=iphone and language=en, then gives the numbered steps (contact or group info, Export Chat, media choice, save) and the guide link."
+            },
+            {
+              "description": "Export steps for Android, answered in Portuguese",
+              "prompt": "Como exporto uma conversa do WhatsApp no Android?",
+              "tools_triggered": "how_to_export",
+              "expected_behavior": "Calls how_to_export with phone=android and language=pt, then gives the steps in Portuguese with the zap2doc.com/pt guide link."
+            },
+            {
+              "description": "Export option missing",
+              "prompt": "WhatsApp doesn't show Export chat for one of my groups. Why?",
+              "tools_triggered": "fix_export_problem",
+              "expected_behavior": "Calls fix_export_problem with problem=export_option_missing and explains the causes (such as Advanced chat privacy) and fixes, with the guide link."
+            },
+            {
+              "description": "Exported file not found",
+              "prompt": "I exported the chat but I can't find the file anywhere.",
+              "tools_triggered": "fix_export_problem",
+              "expected_behavior": "Calls fix_export_problem with problem=cannot_find_exported_file and explains where the share sheet put the .zip on Android and iPhone, with the guide link."
+            },
+            {
+              "description": "Voice messages missing from the export",
+              "prompt": "My WhatsApp export has no voice messages in it.",
+              "tools_triggered": "fix_export_problem",
+              "expected_behavior": "Calls fix_export_problem with problem=media_or_voice_notes_missing and explains the With media / Without media choice, with the guide link."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request",
+              "prompt": "What's the weather in Lisbon today?"
+            },
+            {
+              "description": "Unrelated creative request",
+              "prompt": "Write me a short poem about friendship."
+            },
+            {
+              "description": "Other messaging app",
+              "prompt": "How do I export my Telegram chat history?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: read WhatsApp chat exports with cited answers and timelines, plus export help tools for iPhone and Android."
       }
     }
   }
