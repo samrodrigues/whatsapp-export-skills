@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "whatsapp-chat-reader",
+  "name": "zap2doc-whatsapp-chat-reader",
   "version": "0.2.0",
   "description": "Read a WhatsApp chat export the user uploads (.zip or .txt, iPhone or Android, Latin-script phone languages) and answer questions about it with every statement cited by date, time and sender. Builds timelines of what was proposed, agreed, paid or promised, with the chat's own words quoted, and lists the photos and voice messages in the export.",
   "author": {
