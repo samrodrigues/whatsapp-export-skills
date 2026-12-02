@@ -15,7 +15,7 @@ Run the bundled parser on the uploaded file:
 python3 scripts/parse_chat.py "<uploaded file>" --out chat.md
 ```
 
-`scripts/` is next to this file. It reads iPhone and Android exports in any phone language, a `.zip` or a bare `.txt`, and an export zipped a second time. Its notes go to stderr: read them, they say when the date order was guessed or attachments are missing. If it says the archive uses Deflate64, pass its message on to the user: they re-zipped the export on Windows and need to upload the original.
+`scripts/` is next to this file. It reads iPhone and Android exports from phones in Latin-script languages, a `.zip` or a bare `.txt`, and an export zipped a second time. If it finds no message lines, the export uses a format it does not read (non-Latin digits, or AM/PM written before the time): read the text yourself, line by line. Its notes go to stderr: read them, they say when the date order was guessed or attachments are missing. If it says the archive uses Deflate64, pass its message on to the user: they re-zipped the export on Windows and need to upload the original.
 
 `--format json` gives one object per message (`index`, `timestamp`, `sender`, `text`, `system`, `attachment`) for counting and filtering in code.
 

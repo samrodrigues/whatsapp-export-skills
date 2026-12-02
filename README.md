@@ -7,7 +7,7 @@ A [Claude skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skil
 - **Answers and summaries**, each claim pinned to the message it rests on.
 - **Timelines** of what was proposed, agreed, paid or promised, with the chat's own words quoted, and the open points listed: questions never answered, promises with no follow-up.
 - **Photos, voice messages and documents** pulled out of the export, sorted into folders by kind, sender or month, with an index.
-- **iPhone and Android exports in any phone language**, including archives re-zipped by Windows.
+- **iPhone and Android exports** from phones set to Latin-script languages (English, Portuguese, Spanish, German, French, Italian and others), including archives re-zipped by Windows.
 
 ```text
 You:     Make a timeline of the move from "WhatsApp Chat with Ana Souza.zip".
@@ -81,7 +81,7 @@ The reader runs on your machine (or in Claude's code sandbox) and makes no netwo
 
 ## Privacy policy
 
-[PRIVACY.md](PRIVACY.md): nothing is collected; the chat is read inside your assistant's session.
+[PRIVACY.md](PRIVACY.md): nothing is collected; the chat is read inside your assistant's session. Terms: [TERMS.md](TERMS.md).
 
 ## License
 

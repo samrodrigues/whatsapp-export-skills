@@ -15,7 +15,7 @@ Run the reader on the file the user gave (path or upload):
 npx -y whatsapp-export-reader "<export.zip or .txt>" --out chat.md
 ```
 
-It handles iPhone and Android exports, any phone language, and archives re-zipped by Windows. Notes about the file go to stderr: read them, they say when the date order was guessed or attachments are missing.
+It handles iPhone and Android exports from phones in Latin-script languages, and archives re-zipped by Windows. If it finds no message lines, the export uses a format it does not read (non-Latin digits, or AM/PM written before the time): read the text with [format.md](format.md). Notes about the file go to stderr: read them, they say when the date order was guessed or attachments are missing.
 
 Other outputs, same command: `--format json` (one object per message with `timestamp`, `sender`, `text`, `system`, `attachment`) for counting and filtering in code; `--format csv` for a spreadsheet.
 
