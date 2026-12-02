@@ -3,7 +3,14 @@
   "mcpServers": {
     "zap2doc-export-help": {
       "type": "streamable-http",
-      "url": "https://zap2doc.com/mcp"
+      "url": "https://zap2doc.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }
